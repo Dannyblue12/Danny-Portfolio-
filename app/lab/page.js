@@ -1,139 +1,139 @@
-import About from "@/components/About";
-import TechStack from "@/components/TechStack";
-import AboutBento from "@/components/about/AboutBento";
-import AboutChapters from "@/components/about/AboutChapters";
-import AboutModes from "@/components/about/AboutModes";
-import StackToolbox from "@/components/stack/StackToolbox";
-import StackAnatomy from "@/components/stack/StackAnatomy";
-import StackOrbit from "@/components/stack/StackOrbit";
+import Services from "@/components/Services";
+import Process from "@/components/Process";
+import ServicesIndex from "@/components/services/ServicesIndex";
+import ServicesBrief from "@/components/services/ServicesBrief";
+import ServicesBento from "@/components/services/ServicesBento";
+import ProcessStepper from "@/components/process/ProcessStepper";
+import ProcessScroll from "@/components/process/ProcessScroll";
+import ProcessPipeline from "@/components/process/ProcessPipeline";
 import LabShell from "@/components/lab/LabShell";
 
 export const metadata = {
   title: "Design Lab",
-  description: "Redesign options for the About and Tech Stack sections.",
+  description: "Redesign options for the Services and Process sections.",
   robots: { index: false, follow: false },
   alternates: { canonical: "/lab" },
 };
 
-const ABOUT_OPTIONS = [
+const SERVICES_OPTIONS = [
   {
     id: "current",
     key: "0",
     name: "Current",
-    node: <About />,
+    node: <Services />,
     idea: "What's live today, kept here as the baseline to compare against.",
     points: [
-      "The first paragraph repeats the hero pitch almost word for word",
-      "A second full portrait, one screen after the hero's",
-      "The three capability cards duplicate Services 02–04",
-      "On phones the heading sits below a full-height photo",
+      "Eight equal cards: nothing tells a client where to start",
+      "Each card's label repeats its title (“Mobile App Development”, “iOS & Android Applications”)",
+      "The heading floats in a tall, mostly empty left column",
+      "No proof and no next step: nothing links to your work or to Contact",
     ],
   },
   {
     id: "a",
     key: "A",
-    name: "Bento Profile",
-    node: <AboutBento />,
-    idea: "Everything a skimming client wants, in tiles they can take in at a glance.",
+    name: "Service Index",
+    node: <ServicesIndex />,
+    idea: "An editorial index of what you offer, with a live preview of each service.",
     points: [
-      "The heading leads on every screen size, photo second",
-      "Stats count up as they arrive, so the proof lands with motion",
-      "A founder tile turns MyEasySchool into a credential",
-      "The coverage track shows your range without a wall of text",
+      "Scans like a menu: eight clear lines instead of eight boxes",
+      "Each preview says what's included, the tools behind it and where you've done it",
+      "Proof links jump straight to the matching projects",
+      "Turns into a tidy accordion on phones",
     ],
-    interaction:
-      "move the cursor across the tiles, hover the photo, tap any stage on the track.",
-    bestIf: "you want the strongest first impression for busy founders.",
+    interaction: "point at any service in the list (tap on a phone) to open its preview.",
+    bestIf: "you want a premium, agency-style feel that still answers “have you done this before?”",
   },
   {
     id: "b",
     key: "B",
-    name: "Chapters",
-    node: <AboutChapters />,
-    idea: "The story told in three short chapters the reader chooses between.",
+    name: "Brief Builder",
+    node: <ServicesBrief />,
+    idea: "Services become a two-minute questionnaire that ends in a WhatsApp conversation.",
     points: [
-      "Breaks three dense paragraphs into pieces people actually read",
-      "Adds “How I work”, the thing clients are really hiring for",
-      "“What I've shipped” sends readers straight to the work",
-      "Panels share one frame, so switching never shifts the page",
+      "Visitors describe their own project instead of reading a list",
+      "Shows the stack it would run on and the closest thing you've already built",
+      "“All 4 handled by one developer” makes your end-to-end pitch concrete",
+      "The brief is copied for them, so the first message arrives with real detail",
     ],
-    interaction: "switch chapters by tap, click or arrow keys.",
-    bestIf: "you want a calm, editorial, trust-building feel.",
+    interaction: "tick a few services, or tap a quick start like “A mobile app”, then try sending.",
+    bestIf: "you want this section to bring in leads, not just describe what you do.",
   },
   {
     id: "c",
     key: "C",
-    name: "Two Modes",
-    node: <AboutModes />,
-    idea: "One story, two audiences: clients read prose, developers flip to code.",
+    name: "Bento",
+    node: <ServicesBento />,
+    idea: "The same eight services, finally given a hierarchy.",
     points: [
-      "Memorable: the detail people mention when they share your site",
-      "Shows craft instead of just claiming it",
-      "Both modes are built from the same data, so they never drift",
-      "The terminal line at the end doubles as your call to action",
+      "The MVP offer leads, because it's the one that ties the rest together",
+      "EdTech gets its own tile as your proven specialty, with the 3,000+ students stat",
+      "Mostly static: it scans in seconds, which balances the interactive sections around it",
+      "Tools and shipped products on each tile, so it's evidence, not just claims",
     ],
-    interaction: "flip “Read as” to Developer and watch the code write itself in.",
-    bestIf: "you want personality and to stand apart from template portfolios.",
+    interaction: "move the cursor across the grid; the light follows it from tile to tile.",
+    bestIf: "you want a clear, confident overview that never makes anyone click.",
   },
 ];
 
-const STACK_OPTIONS = [
+const PROCESS_OPTIONS = [
   {
     id: "current",
     key: "0",
     name: "Current",
-    node: <TechStack />,
+    node: <Process />,
     idea: "What's live today, kept here as the baseline to compare against.",
     points: [
-      "Logos stay grey until hovered, so on phones they never light up",
-      "Uneven cards (2 tools here, 4 there) leave ragged gaps",
-      "A list with no proof of where each tool was used",
+      "33 bullet points across five narrow columns",
+      "The most reassuring line in each stage (the note) is the faintest text",
+      "Never says what the client actually gets at each stage",
+      "On wide screens the dashed connector runs past the last step",
     ],
   },
   {
     id: "a",
     key: "A",
-    name: "Toolbox",
-    node: <StackToolbox />,
-    idea: "Every tool lit in its own colour, with proof of where it shipped.",
+    name: "Stepper",
+    node: <ProcessStepper />,
+    idea: "One stage at a time, so each one gets the attention it deserves.",
     points: [
-      "Pick a product and exactly its stack lights up: proof, not a list",
-      "Each card says what the tool does for a client, not just its name",
-      "Brand colours are on by default, so phones see them too",
-      "Adds the tools your products actually run on: Paystack, Sentry, TanStack Query, AI",
+      "A big five-stop track shows the whole journey at a glance",
+      "Each stage leads with what happens, then what you get",
+      "Plays itself while on screen, with a ring counting down to the next stage",
+      "Previous and Next buttons, and the last stage ends on “Start your project”",
     ],
-    interaction: "filter by layer, or tap MyEasySchool, ScholarGen or Fyndryte.",
-    bestIf: "you want the most informative option for technical clients and recruiters.",
+    interaction: "watch it advance, then tap any stage, use the arrow keys, or Next.",
+    bestIf: "you want the process to feel guided and easy to follow.",
   },
   {
     id: "b",
     key: "B",
-    name: "Product Anatomy",
-    node: <StackAnatomy />,
-    idea: "The stack drawn as the layers of a real product, from the screen down.",
+    name: "Scroll Story",
+    node: <ProcessScroll />,
+    idea: "The process reads like a story you scroll through, from first call to launch.",
     points: [
-      "Explains to non-technical founders what each tool does for them",
-      "Interface, app, server, data and services: a mental model, not a list",
-      "Isometric layers are distinctive without being noisy",
-      "Walks itself through the layers until someone takes over",
+      "No clicking: the stage in the middle of the screen lights up as you read",
+      "A sticky index fills its rail to show how far along the journey you are",
+      "Every point, note and deliverable visible, without the cramped columns",
+      "A “Start your project” button stays in view the whole way down",
     ],
-    interaction: "tap a plate or a label to lift that layer and read its tools.",
-    bestIf: "most of your clients are founders and businesses rather than developers.",
+    interaction: "scroll slowly through the section, or tap a stage in the index to jump to it.",
+    bestIf: "you want the calmest, most readable option, with the most content showing.",
   },
   {
     id: "c",
     key: "C",
-    name: "Orbit",
-    node: <StackOrbit />,
-    idea: "The client's product at the centre, with every tool in orbit around it.",
+    name: "Pipeline",
+    node: <ProcessPipeline />,
+    idea: "Your process drawn the way developers ship: a release pipeline that goes green.",
     points: [
-      "The strongest visual moment on the page: a signature piece",
-      "Rings group tools by layer at a glance",
-      "Tap any tool for what it does and where it shipped",
-      "Pauses under the pointer so every tool is easy to hit",
+      "Pairs with About's developer mode, so the page has one consistent voice",
+      "Each check ticks off live when the section scrolls into view",
+      "Ends on “All 5 stages passed. Your product is live.” with your call to action",
+      "Tap any job to read its full log, or re-run the whole thing",
     ],
-    interaction: "hover the orbit to pause it, then tap any logo.",
-    bestIf: "you want a memorable ‘wow’ that still carries real information.",
+    interaction: "scroll it into view and watch it run, then tap a job or press Re-run.",
+    bestIf: "you want the process to show craft and stay memorable.",
   },
 ];
 
@@ -141,8 +141,8 @@ export default function Lab() {
   return (
     <LabShell
       slots={[
-        { id: "about", num: "01", label: "About Me", options: ABOUT_OPTIONS },
-        { id: "stack", num: "02", label: "Tech Stack", options: STACK_OPTIONS },
+        { id: "services", num: "01", label: "What I Provide", options: SERVICES_OPTIONS },
+        { id: "process", num: "02", label: "Delivery Process", options: PROCESS_OPTIONS },
       ]}
     />
   );

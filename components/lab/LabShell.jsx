@@ -7,10 +7,10 @@ import { rovingKeyDown } from "@/components/fx/roving";
 import "./lab.css";
 
 /**
- * Side-by-side picker for the redesign options. Each slot (About, Stack)
- * shows one option at a time, rendered exactly as it would be on the home
- * page, with the reasoning above it. The choice is mirrored into the URL
- * (?about=b&stack=c) so a combination can be shared.
+ * Side-by-side picker for the redesign options. Each slot (a home page
+ * section) shows one option at a time, rendered exactly as it would be on
+ * the home page, with the reasoning above it. The choice is mirrored into
+ * the URL (?services=b&process=c) so a combination can be shared.
  */
 export default function LabShell({ slots }) {
   const [picks, setPicks] = useState(() =>
@@ -74,8 +74,9 @@ export default function LabShell({ slots }) {
             Pick the direction that <span className="highlight">fits you</span>.
           </h1>
           <p>
-            Three directions each for About Me and the Tech Stack, rendered live
-            with the site&apos;s real styles and content. Switch between them,
+            Three directions each for{" "}
+            {slots.map((s) => s.label).join(" and ")}, rendered live with the
+            site&apos;s real styles and content. Switch between them,
             try the interactions, and compare them against what&apos;s live
             today. Everything works on a phone too.
           </p>

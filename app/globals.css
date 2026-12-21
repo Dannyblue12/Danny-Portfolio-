@@ -859,6 +859,19 @@ section h2 {
   line-height: 1.75;
 }
 
+/* Read by screen readers, never seen */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---- Scroll reveal ---- */
 .js .scroll-animate { opacity: 0; transform: translateY(34px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
 .js .scroll-animate.visible { opacity: 1; transform: translateY(0); }
