@@ -44,8 +44,12 @@ export function useActiveSection(hashes) {
   return active;
 }
 
-/** Adds `visible` / `in` once an element scrolls into view, then stops watching. */
-export function useReveal() {
+/**
+ * Adds `visible` / `in` once an element scrolls into view, then stops watching.
+ * Pass a key that changes when new sections mount (the design lab swaps
+ * them in place) to re-scan for targets.
+ */
+export function useReveal(key) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -84,7 +88,7 @@ export function useReveal() {
 
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, []);
+  }, [key]);
 
   return ref;
 }
