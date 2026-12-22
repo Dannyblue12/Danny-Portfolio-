@@ -49,8 +49,5 @@ export function useAutoCycle(count, step = 2600) {
     onPointerLeave: () => setHover(false),
   };
 
-  // True while it is actually advancing, e.g. to draw a countdown
-  const cycling = auto && onScreen && !hover;
-
-  return { active, pick, stop, bind, cycling };
+  return { active, pick, stop, bind };
 }
