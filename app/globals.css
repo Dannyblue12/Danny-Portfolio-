@@ -299,7 +299,7 @@ ul { list-style: none; }
   isolation: isolate;
   background:
     radial-gradient(60% 55% at 4% 4%, rgba(255, 255, 255, 0.055), transparent 72%),
-    linear-gradient(180deg, #202023 0%, #171719 48%, #101012 100%);
+    linear-gradient(180deg, #1B1C1F 0%, #111315 46%, #0A0C0B 100%);
   box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
   display: grid;
   grid-template-columns: 1fr 1.3fr 1fr;
@@ -311,7 +311,7 @@ ul { list-style: none; }
   padding: 54px 46px 0 88px;
 }
 
-/* The hero's own ambient light pools along the bottom edge */
+/* A low glow along the horizon, under the aurora and there without it */
 .hero-glow {
   position: absolute;
   left: 50%;
@@ -323,7 +323,7 @@ ul { list-style: none; }
   pointer-events: none;
   z-index: 0;
   filter: blur(90px);
-  background: radial-gradient(ellipse at center, rgba(76, 187, 46, 0.26) 0%, rgba(76, 187, 46, 0.09) 44%, rgba(76, 187, 46, 0) 72%);
+  background: radial-gradient(ellipse at center, rgba(76, 187, 46, 0.15) 0%, rgba(76, 187, 46, 0.05) 44%, rgba(76, 187, 46, 0) 72%);
   will-change: transform, opacity;
   animation: hero-breathe 22s var(--ease) infinite alternate;
 }
@@ -333,7 +333,7 @@ ul { list-style: none; }
   width: min(90%, 900px);
   height: 70%;
   filter: blur(100px);
-  background: radial-gradient(ellipse at center, rgba(93, 197, 59, 0.16) 0%, rgba(93, 197, 59, 0) 68%);
+  background: radial-gradient(ellipse at center, rgba(93, 197, 59, 0.08) 0%, rgba(93, 197, 59, 0) 68%);
   animation: hero-breathe-b 29s var(--ease) infinite alternate;
 }
 
@@ -352,51 +352,22 @@ ul { list-style: none; }
   100% { transform: translateX(-50%) translateY(0) scale(1.1);   opacity: 0.6; }
 }
 
-/* ---- Drifting swell along the foot of the hero ---- */
-.hero-waves {
+/* ---- Northern lights, drawn by <HeroAurora> ---- */
+.hero-aurora {
   position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: clamp(180px, 30%, 340px);
+  inset: 0;
   z-index: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: 0.85;
+  opacity: 0;
+  transition: opacity 2.4s var(--ease-out);
 }
 
-.hero-waves .wave {
-  fill: none;
-  stroke-width: 2;
-  will-change: transform;
-}
+.hero-aurora.is-lit { opacity: 1; }
 
-.hero-waves .wave--1 {
-  fill: rgba(76, 187, 46, 0.055);
-  stroke: rgba(93, 197, 59, 0.16);
-  animation: swell 26s linear infinite;
-}
-
-.hero-waves .wave--2 {
-  fill: rgba(76, 187, 46, 0.04);
-  stroke: rgba(93, 197, 59, 0.1);
-  transform: translateY(16px);
-  animation: swell 38s linear infinite reverse;
-}
-
-.hero-waves .wave--3 {
-  fill: rgba(76, 187, 46, 0.03);
-  stroke: rgba(93, 197, 59, 0.07);
-  transform: translateY(34px);
-  animation: swell 52s linear infinite;
-}
-
-@keyframes swell {
-  from { transform: translate3d(0, var(--wy, 0), 0); }
-  to   { transform: translate3d(-1200px, var(--wy, 0), 0); }
-}
-
-.hero-waves .wave--2 { --wy: 16px; }
-.hero-waves .wave--3 { --wy: 34px; }
+/* Small type sits on moving light here, so it runs a step brighter */
+.hero-stage { --text-3: #A3A8A2; --text-2: #C9CCC8; }
 
 /* ---- Light that trails the cursor ---- */
 .hero-cursor-glow {
@@ -683,7 +654,7 @@ body.loaded .reveal-line:nth-child(2) > span { transition-delay: 0.54s; }
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-  color: var(--green-400);
+  color: var(--green-300);
   line-height: 1;
 }
 
@@ -2393,10 +2364,6 @@ section h2 {
   .ticker-item strong { font-size: 1.4rem; }
 }
 
-@media (max-width: 640px) {
-  .hero-waves { height: clamp(140px, 26%, 220px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2408,7 +2375,6 @@ section h2 {
   .js .hero-stage, .js .hero-figure, .js .hero-halo, .js .animate-on-load,
   .js .scroll-animate, .js [data-reveal] > * { opacity: 1; transform: none; }
   .js .hero-glow { opacity: 0.8; }
-  .hero-waves .wave { animation: none !important; }
   .hero-cursor-glow { display: none; }
 }
 
