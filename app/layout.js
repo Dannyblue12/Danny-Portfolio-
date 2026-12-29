@@ -130,7 +130,9 @@ function JsonLd() {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable}>
+    // suppressHydrationWarning: the inline script below adds `js` to this
+    // element's class before React hydrates, which is intentional
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         {/* Runs before paint so reveal states never flash for no-JS users */}
         <script
